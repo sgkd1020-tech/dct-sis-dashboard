@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-playfair: 'Playfair Display', Georgia, serif;
+  --font-dm-sans: 'DM Sans', system-ui, sans-serif;
+  --navy-deep: #0A1628;
+  --navy-default: #0F1E3C;
+  --navy-mid: #1F3864;
+  --navy-light: #2E75B6;
+  --gold: #C9A84C;
+  --gold-light: #E8C96E;
+  --gold-muted: rgba(201, 168, 76, 0.12);
+  --gold-border: rgba(201, 168, 76, 0.25);
+  --text-primary: #F0EDE6;
+  --text-secondary: #9BA8C0;
+  --card-bg: rgba(15, 30, 60, 0.8);
+  --card-border: rgba(201, 168, 76, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--navy-deep);
+  color: var(--text-primary);
+  font-family: var(--font-dm-sans);
+  min-height: 100vh;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--navy-default); }
+::-webkit-scrollbar-thumb { background: var(--gold-border); border-radius: 3px; }
+
+/* Card base */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+}
+
+/* Gold gradient text */
+.gold-text {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Score bar */
+.score-bar-track {
+  height: 6px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.score-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Tab active */
+.tab-active {
+  background: var(--gold-muted);
+  border-bottom: 2px solid var(--gold);
+  color: var(--gold);
+}
+.tab-inactive {
+  border-bottom: 2px solid transparent;
+  color: var(--text-secondary);
+}
+.tab-inactive:hover {
+  color: var(--text-primary);
+  background: rgba(255,255,255,0.04);
+}
+
+/* Property toggle */
+.prop-toggle-on {
+  background: var(--gold-muted);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.prop-toggle-off {
+  background: rgba(255,255,255,0.03);
+  border-color: rgba(255,255,255,0.12);
+  color: var(--text-secondary);
+}
+.prop-toggle-off:hover {
+  border-color: rgba(201,168,76,0.4);
+  color: var(--text-primary);
+}
+
+/* Animate in */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up {
+  animation: fadeUp 0.4s ease-out forwards;
+}
+
+/* Number shimmer on load */
+@keyframes shimmer {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+/* Synergy badge */
+.syn-unlocked {
+  background: rgba(55, 86, 35, 0.3);
+  border-color: #70AD47;
+  color: #A8D88A;
+}
+.syn-locked {
+  background: rgba(255,255,255,0.03);
+  border-color: rgba(255,255,255,0.1);
+  color: var(--text-secondary);
+}
